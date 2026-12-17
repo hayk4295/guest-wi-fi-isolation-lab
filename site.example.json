@@ -1,0 +1,16 @@
+{
+  "segments": [
+    {"name": "VisitorClients", "vlan": 30, "subnet": "192.0.2.0/25", "zone": "guest"},
+    {"name": "VisitorServices", "vlan": 31, "subnet": "192.0.2.128/26", "zone": "guest-services"},
+    {"name": "Office", "vlan": 10, "subnet": "198.51.100.0/24", "zone": "trusted"},
+    {"name": "Admin", "vlan": 30, "subnet": "203.0.113.0/24", "zone": "management"}
+  ],
+  "ssids": [
+    {"name": "Lobby Guest", "audience": "guest", "segment": "VisitorClients", "client_isolation": false},
+    {"name": "Office WiFi", "audience": "staff", "segment": "Office", "client_isolation": true}
+  ],
+  "allowed_flows": [
+    {"source": "VisitorClients", "destination": "VisitorServices", "service": "dns"},
+    {"source": "VisitorClients", "destination": "Office", "service": "printing"}
+  ]
+}

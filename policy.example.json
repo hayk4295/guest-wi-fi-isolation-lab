@@ -1,0 +1,6 @@
+{
+  "guest_service_flows": [
+    {"source": "VisitorClients", "destination": "VisitorServices", "service": "dns"},
+    {"source": "VisitorClients", "destination": "VisitorServices", "service": "portal"}
+  ]
+}
